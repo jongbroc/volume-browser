@@ -1,0 +1,9 @@
+# build output and deploy cache (rebuilt by _tools/package.py / wrangler)
+_dist/
+.wrangler/
+# the Readymag export holds email addresses; unused clips and old versions stay local
+_source/
+_old-recording-version/
+_versions/
+__pycache__/
+*.pyc

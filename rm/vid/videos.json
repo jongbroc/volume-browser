@@ -1,0 +1,79 @@
+[
+{
+"src": "rm/vid/v00.mp4",
+"poster": "rm/vid/v00.jpg",
+"title": "TRAUMA & TRUST - the film",
+"tag": "Film",
+"note": "The collection film in its final colour grade: rooms, screens, the interface and both shirts.",
+"d": 142.0,
+"w": 1080,
+"h": 1920,
+"audio": true
+},
+{
+"src": "rm/vid/v03.mp4",
+"poster": "rm/vid/v03.jpg",
+"title": "TRAUMA - character",
+"tag": "3D",
+"note": "The TRAUMA figure turning above its shirt, in red.",
+"d": 31.9,
+"w": 1080,
+"h": 1920,
+"audio": true
+},
+{
+"src": "rm/vid/v04.mp4",
+"poster": "rm/vid/v04.jpg",
+"title": "TRUST - character",
+"tag": "3D",
+"note": "The TRUST figure walking above its shirt.",
+"d": 59.9,
+"w": 1080,
+"h": 1920,
+"audio": true
+},
+{
+"src": "rm/vid/v05.mp4",
+"poster": "rm/vid/v05.jpg",
+"title": "Avatar instancing",
+"tag": "3D",
+"note": "The logo and the word VOLUME built from instanced avatars.",
+"d": 12.6,
+"w": 1080,
+"h": 1920,
+"audio": true
+},
+{
+"src": "rm/vid/v06.mp4",
+"poster": "rm/vid/v06.jpg",
+"title": "Fabric figures - square",
+"tag": "3D",
+"note": "Two figures unfolding into white fabric.",
+"d": 13.7,
+"w": 1080,
+"h": 1080,
+"audio": false
+},
+{
+"src": "rm/vid/v12.mp4",
+"poster": "rm/vid/v12.jpg",
+"title": "Printing TRUST - the reveal",
+"tag": "Screen printing",
+"note": "The print appears as the screen comes up.",
+"d": 14.9,
+"w": 3840,
+"h": 2160,
+"audio": false
+},
+{
+"src": "rm/vid/v13.mp4",
+"poster": "rm/vid/v13.jpg",
+"title": "Printing TRAUMA - the reveal",
+"tag": "Screen printing",
+"note": "The red TRAUMA print comes off the screen.",
+"d": 11.4,
+"w": 2336,
+"h": 1080,
+"audio": false
+}
+]

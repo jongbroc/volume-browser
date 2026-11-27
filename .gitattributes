@@ -1,0 +1,2 @@
+# store every file byte-for-byte (some rm/ assets look like text to git)
+* -text

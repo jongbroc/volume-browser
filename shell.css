@@ -1,0 +1,142 @@
+/* Volume Browser — the black cmd-style browser chrome, glitch layer and settings terminal around the pages.
+   Tokens mirror TOKENS in _tools/build.py. */
+@font-face{font-family:"Retro Gaming";src:url("rm/font-6f42be33-9926-4294-a316-e4cb857e7513.ttf") format("truetype");font-display:block}
+
+:root{
+  --vb-bg:#000; --vb-panel:#0c0c0c; --vb-raised:#161616; --vb-line:#3a3a3a; --vb-text:#d9d9d9; --vb-dim:#7a7a7a;
+  --vb-red:#ff2a2a; --vb-ghost:#ffffff; /* the second channel of the glitch split */
+  --vb-font:"Retro Gaming", ui-monospace, monospace;
+  --chrome-h:100px;
+}
+
+/* ---------- chrome ---------- */
+#chrome{position:fixed;left:0;right:0;top:0;z-index:1000;background:var(--vb-panel);color:var(--vb-text);font:12px/1 var(--vb-font);
+  letter-spacing:.04em;border-bottom:1px solid var(--vb-line);user-select:none;-webkit-font-smoothing:none}
+#chrome button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+#stage{margin-top:var(--chrome-h)}
+.bgmedia{top:var(--chrome-h)!important}
+
+.vb-title{display:flex;align-items:center;height:26px;padding:0 0 0 10px;gap:8px;background:var(--vb-bg)}
+.vb-logo{position:relative;width:20px;height:20px;flex:none}
+.vb-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.vb-exe{color:var(--vb-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vb-exe b{color:var(--vb-text);font-weight:400}
+
+.vb-tabs{display:flex;align-items:flex-end;height:34px;padding:0 8px;gap:2px;background:var(--vb-bg);overflow-x:auto;scrollbar-width:none}
+.vb-tabs::-webkit-scrollbar{display:none}
+.vb-tab{position:relative;display:flex;align-items:center;gap:8px;height:30px;min-width:120px;max-width:230px;flex:0 1 230px;padding:0 8px 0 10px;
+  background:var(--vb-raised);color:var(--vb-dim);border:1px solid var(--vb-line);border-bottom:0;cursor:pointer}
+.vb-tab:hover{color:var(--vb-text)}
+.vb-tab.on{background:var(--vb-panel);color:var(--vb-text);height:31px;margin-bottom:-1px;z-index:1}
+.vb-tab.on::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;background:var(--vb-red)}
+.vb-fav{min-width:14px;height:14px;padding:0 2px;box-sizing:border-box;flex:none;display:grid;place-items:center;font-size:8px;border:1px solid currentColor;line-height:1}
+.vb-tab.on .vb-fav{color:var(--vb-red)}
+.vb-name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vb-close{width:16px;height:16px;flex:none;display:grid;place-items:center;color:var(--vb-dim)}
+.vb-close:hover{background:var(--vb-red);color:#000}
+.vb-new{width:30px;height:30px;flex:none;color:var(--vb-dim);font-size:16px!important}
+.vb-new:hover{color:var(--vb-text)}
+
+.vb-bar{display:flex;align-items:center;gap:6px;height:39px;padding:0 10px}
+.vb-nav{width:28px;height:28px;display:grid;place-items:center;color:var(--vb-dim)}
+.vb-nav:hover{background:var(--vb-raised);color:var(--vb-text)}
+.vb-omni{flex:1;display:flex;align-items:center;height:28px;border:1px solid var(--vb-line);background:var(--vb-bg);padding:0 10px;gap:8px;min-width:0}
+.vb-omni:focus-within{border-color:var(--vb-red)}
+.vb-lock{color:var(--vb-red);flex:none}
+.vb-omni input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--vb-text);font:12px var(--vb-font);letter-spacing:.04em;caret-color:var(--vb-red)}
+.vb-omni input::selection{background:var(--vb-red);color:#000}
+.vb-tool{height:28px;padding:0 9px;display:flex;align-items:center;gap:6px;border:1px solid var(--vb-line);color:var(--vb-text)}
+.vb-tool:hover{border-color:var(--vb-red);color:var(--vb-red)}
+.vb-eq{display:flex;align-items:flex-end;gap:2px;height:11px}
+.vb-eq i{width:2px;height:3px;background:currentColor}
+.playing .vb-eq i{animation:eq .9s steps(4) infinite}
+.playing .vb-eq i:nth-child(2){animation-delay:-.3s}.playing .vb-eq i:nth-child(3){animation-delay:-.6s}.playing .vb-eq i:nth-child(4){animation-delay:-.45s}
+@keyframes eq{0%{height:3px}25%{height:11px}50%{height:6px}75%{height:9px}}
+
+/* ---------- glitch layer ---------- */
+.vb-scan{position:fixed;inset:0;z-index:2000;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.glitch-hit{animation:hit .32s steps(1) 1}
+@keyframes hit{
+  0%{clip-path:inset(12% 0 58% 0);transform:translate(-14px,0);filter:drop-shadow(3px 0 var(--vb-red)) drop-shadow(-3px 0 var(--vb-ghost))}
+  20%{clip-path:inset(62% 0 8% 0);transform:translate(10px,0);filter:drop-shadow(-4px 0 var(--vb-red)) drop-shadow(4px 0 var(--vb-ghost))}
+  40%{clip-path:inset(30% 0 40% 0);transform:translate(-6px,2px);filter:contrast(1.5)}
+  60%{clip-path:inset(0 0 85% 0);transform:translate(16px,0);filter:drop-shadow(2px 0 var(--vb-ghost))}
+  80%{clip-path:inset(0);transform:translate(-2px,0);filter:drop-shadow(2px 0 var(--vb-red)) drop-shadow(-2px 0 var(--vb-ghost))}
+  100%{clip-path:none;transform:none;filter:none}
+}
+.glitch-tick{animation:tick .16s steps(1) 1}
+@keyframes tick{0%{transform:translate(4px,0);filter:drop-shadow(2px 0 var(--vb-red)) drop-shadow(-2px 0 var(--vb-ghost))}50%{transform:translate(-3px,0)}100%{transform:none;filter:none}}
+.vb-logo.glitch-tick img,.vb-logo:hover img{filter:drop-shadow(2px 0 var(--vb-red)) drop-shadow(-2px 0 var(--vb-ghost))}
+.scramble{color:var(--vb-red)!important}
+
+/* ---------- cmd window ---------- */
+#cmd{position:fixed;z-index:1500;width:min(600px,94vw);height:min(400px,70vh);left:50%;top:22vh;transform:translateX(-50%);
+  display:flex;flex-direction:column;background:var(--vb-bg);color:var(--vb-text);border:1px solid var(--vb-line);
+  box-shadow:0 0 0 1px #000,8px 8px 0 rgba(255,42,42,.18);font:13px/1.45 var(--vb-font);letter-spacing:.03em;-webkit-font-smoothing:none}
+#cmd[hidden]{display:none}
+.cmd-bar{display:flex;align-items:center;height:28px;padding-left:10px;gap:8px;background:var(--vb-raised);cursor:move;user-select:none;font-size:12px;color:var(--vb-dim)}
+.cmd-bar .ic{width:14px;height:14px;border:1px solid var(--vb-text);display:grid;place-items:center;font-size:8px;color:var(--vb-text)}
+.cmd-bar span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmd-bar button{width:40px;height:100%;background:none;border:0;color:var(--vb-dim);font:inherit;cursor:pointer}
+.cmd-bar button:hover{background:var(--vb-red);color:#000}
+.cmd-out{flex:1;overflow-y:auto;padding:10px 12px 0;white-space:pre-wrap;word-break:break-word;scrollbar-color:var(--vb-line) var(--vb-bg)}
+.cmd-out .col{display:inline-block;width:9.5em;vertical-align:top}
+.cmd-out .desc{display:inline-block;vertical-align:top;max-width:calc(100% - 11em)}
+.cmd-out .dim{color:var(--vb-dim)} .cmd-out .red{color:var(--vb-red)}
+.cmd-out a.c{color:var(--vb-text);text-decoration:none;border-bottom:1px dotted var(--vb-dim);cursor:pointer}
+.cmd-out a.c:hover{color:#000;background:var(--vb-red);border-color:var(--vb-red)}
+.cmd-line{display:flex;padding:2px 12px 12px;gap:0}
+.cmd-line label{white-space:nowrap;color:var(--vb-dim)}
+.cmd-line input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--vb-text);font:inherit;letter-spacing:inherit;caret-color:var(--vb-red)}
+
+@media (max-width:699px){
+  :root{--chrome-h:92px}
+  .vb-title{height:22px} .vb-exe{font-size:10px}
+  .vb-tab{min-width:100px;flex-basis:160px}
+  .vb-bar{height:36px;padding:0 6px;gap:4px} .vb-nav.fwd,.vb-tool .lbl{display:none}
+  #cmd{top:auto;bottom:8px;height:62vh;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .glitch-hit,.glitch-tick,.playing .vb-eq i{animation:none}
+  .vb-scan{display:none}
+}
+
+/* ---------- program windows (player.exe, instagram.exe): the cmd frame ---------- */
+.vb-window{position:fixed;display:flex;flex-direction:column;background:var(--vb-bg);color:var(--vb-text);border:1px solid var(--vb-line);
+  box-shadow:0 0 0 1px #000,8px 8px 0 rgba(255,42,42,.18);font:13px/1.45 var(--vb-font);letter-spacing:.03em;-webkit-font-smoothing:none}
+.vb-window .vw-body{flex:1;overflow:auto;padding:10px}
+.vb-window .dim{color:var(--vb-dim)}
+.vb-window a{color:var(--vb-red);text-decoration:none;cursor:pointer}
+.vb-window a:hover{background:var(--vb-red);color:#000}
+.vw-video{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--vb-line)}
+.vw-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vw-foot{display:flex;justify-content:space-between;gap:12px;margin:8px 0 0;font-size:12px}
+.ig-head{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--vb-line)}
+.ig-head b{font-weight:400;font-size:16px;color:#fff}
+.ig-head p{margin:2px 0 0;font-size:11px}
+.ig-av{width:64px;height:64px;border-radius:50%;border:2px solid var(--vb-red);overflow:hidden;flex:none;display:grid;place-items:center;background:var(--vb-raised)}
+.ig-av img{width:80%;height:80%;object-fit:contain}
+.ig-open{margin-left:auto;border:1px solid var(--vb-red);padding:6px 9px;font-size:11px;white-space:nowrap}
+.ig-note{margin:10px 0 6px;font-size:11px}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.ig-grid a{display:block;aspect-ratio:1;background:var(--vb-raised);overflow:hidden}
+.ig-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.ig-grid a:hover{background:var(--vb-raised)} .ig-grid a:hover img{transform:scale(1.05)}
+@media (max-width:699px){.ig-head{flex-wrap:wrap}.ig-open{margin-left:0}}
+
+/* bookmarks bar */
+.vb-marks{display:flex;align-items:center;gap:2px;height:25px;padding:0 10px;border-top:1px solid var(--vb-line);overflow-x:auto;scrollbar-width:none;font-size:11px}
+.vb-marks[hidden]{display:none}
+.vb-marks::-webkit-scrollbar{display:none}
+.vb-marks a{padding:4px 8px;color:var(--vb-dim);cursor:pointer;white-space:nowrap}
+.vb-marks a:hover{background:var(--vb-raised);color:var(--vb-text)}
+.vb-marks a.on{color:var(--vb-red)}
+.vb-marks i{width:1px;height:12px;background:var(--vb-line);margin:0 6px;flex:none}
+.vb-title{padding-right:10px}
+
+/* pixel icons */
+.ico.px{display:inline-block;fill:currentColor;stroke:none;flex:none;vertical-align:-.08em;shape-rendering:crispEdges}
+.vb-new,.vb-lock,.cmd-bar button{display:inline-grid;place-items:center}
+.vb-new{width:28px}
+.vw-foot span,.vw-foot a,.ig-open{display:inline-flex;align-items:center;gap:6px}
